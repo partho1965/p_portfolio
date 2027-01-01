@@ -1,0 +1,276 @@
+/* Text remains native and selectable. A reading interval before the eye move. */
+#hello {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 52% 48%;
+  padding: 0;
+  min-height: 100vh;
+}
+#hello .still-face {
+  width: 96%;
+  height: auto;
+  max-height: 96vh;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(black 70%, transparent 98%);
+}
+html:not([data-palette="2"]) #hello .still-face {
+  mix-blend-mode: multiply;
+  filter: invert(1);
+}
+#hello :is(.reading, .sketch-copy) {
+  max-width: min(46vw, 900px);
+  padding-right: 4vw;
+}
+#hello .salute {
+  font-size: clamp(13px, 1.03vw, 18px);
+  color: var(--soft);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 min(3.2vh, 2.3vw);
+}
+.salute i {
+  display: block;
+  border: 1px solid var(--ember);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 2px 1px var(--ember);
+}
+#hello :is(.display, .sketch-title) {
+  font-size: min(4.24vw, 7.4vh, 100px);
+  letter-spacing: -0.055em;
+  font-weight: var(--dw);
+  line-height: 1.045;
+  color: var(--ink);
+  text-wrap: balance;
+}
+#hello em,
+#hello b {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--ember);
+}
+html[data-palette="2"] #hello :is(.display, .sketch-title) {
+  color: #aaff00;
+}
+html[data-palette="2"] #hello em {
+  color: #ffc17d;
+}
+html[data-palette="2"] #hello b {
+  color: #abceff;
+}
+#hello .recollection {
+  max-width: 37ch;
+  width: 95%;
+  font-size: clamp(18px, min(1.51vw, 2.6vh), 29px);
+  line-height: 1.39;
+  letter-spacing: -0.013em;
+  color: var(--soft);
+  margin-top: min(4.4vh, 3vw);
+  text-wrap: pretty;
+}
+#hello :is(.enter-eye, .turn-page) {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: min(4.2vh, 3vw);
+  min-height: 42px;
+  color: var(--ink);
+  font-size: clamp(12px, 0.95vw, 16px);
+}
+:is(.enter-eye, .turn-page) svg {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 1.6;
+  transition: transform 0.35s var(--ease);
+}
+:is(.enter-eye, .turn-page):hover svg,
+:is(.enter-eye, .turn-page):focus-visible svg {
+  transform: translateY(5px);
+}
+html.has-gl #hello {
+  display: block;
+  height: 308vh;
+  min-height: 0;
+}
+html.has-gl #hello :is(.reading, .sketch-copy) {
+  position: absolute;
+  left: 52%;
+  top: 50vh;
+  transform: translateY(-50%);
+  width: 46vw;
+  pointer-events: auto;
+  user-select: text;
+}
+html.has-gl #hello .still-face {
+  display: none;
+}
+html.has-gl #hello :is(.display, .sketch-title) span,
+#hello .word {
+  display: inline-block;
+}
+html.has-gl #hello :is(.reading, .sketch-copy) {
+  will-change: translate, opacity;
+}
+html.has-gl #hello .recollection {
+  font-kerning: normal;
+}
+html.has-gl #hello :is(.display, .sketch-title) span {
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 1/1) {
+  #hello {
+    display: block;
+    padding: 0 var(--pad) 12vh;
+  }
+  #hello .still-face {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    height: min(51vh, 128vw);
+  }
+  #hello :is(.reading, .sketch-copy) {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+  }
+  html.has-gl #hello :is(.reading, .sketch-copy) {
+    left: var(--pad);
+    width: calc(100% - 2 * var(--pad));
+    top: 72vh;
+  }
+  #hello .salute {
+    font-size: clamp(12px, 1.6vh, 16px);
+    margin: 0 0 1.65vh;
+    gap: 10px;
+  }
+  #hello :is(.display, .sketch-title) {
+    font-size: min(8.45vw, 5.3vh);
+    line-height: 1.05;
+  }
+  #hello .recollection {
+    font-size: clamp(15px, min(4.4vw, 2.14vh), 23px);
+    margin-top: 2.15vh;
+    max-width: 44ch;
+    line-height: 1.32;
+    width: 100%;
+  }
+  #hello :is(.enter-eye, .turn-page) {
+    margin-top: 1.3vh;
+  }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  #hello .recollection {
+    font-size: clamp(13px, 3.3vh, 17px);
+  }
+  #hello .salute {
+    margin-bottom: 1.8vh;
+  }
+  #hello :is(.enter-eye, .turn-page) {
+    margin-top: 1vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.enter-eye, .turn-page) svg {
+    transition: none;
+  }
+}
+html.has-gl[data-palette="2"] #hello .recollection em {
+  color: color-mix(in srgb, #ffc17d var(--wash, 100%), var(--soft));
+}
+html.has-gl[data-palette="2"] #hello :is(.display, .sketch-title) b {
+  color: color-mix(in srgb, #3e44fa var(--wash, 100%), #aaff00);
+}
+html.has-gl[data-palette="2"] #hello :is(.display, .sketch-title) em {
+  color: color-mix(in srgb, #fa9120 var(--wash, 100%), #aaff00);
+}
+html.tuck .wordmark i,
+html:not(.has-gl) .wordmark i {
+  animation-play-state: paused;
+}
+html:not(.has-gl) #hello :is(.display, .sketch-title) > span {
+  color: inherit;
+}
+html:not(.has-gl) #hello .still-face {
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(
+    ellipse 52% 59% at 49% 44%,
+    #000 59%,
+    transparent 96%
+  );
+  filter: none;
+}
+html:not(.has-gl) #hello :is(.enter-eye, .turn-page) {
+  display: none;
+}
+@media (max-width: 370px) and (max-aspect-ratio: 1/1) {
+  #hello .recollection {
+    font-size: min(4.4vw, 2.6vh);
+  }
+  #hello .salute {
+    margin-bottom: 1vh;
+  }
+}
+/* The sketch and the face share one pinned stage and two reading positions. */
+#hello .sketch-title {
+  font-family: var(--disp);
+  font-style: var(--dst, normal);
+}
+#hello .sketch-copy {
+  padding: 0 0 0 7vw;
+  max-width: 49vw;
+}
+html.has-gl #hello .sketch-copy {
+  left: 7vw;
+  width: 42vw;
+  padding: 0;
+}
+html.has-gl #hello .still-sketch {
+  display: none;
+}
+html:not(.has-gl) #hello {
+  grid-template-columns: 50% 50%;
+  gap: 8vh 0;
+  background: var(--ground);
+  scroll-margin-top: 80px;
+}
+html:not(.has-gl) #hello .still-sketch {
+  width: 94%;
+  height: 88vh;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  scroll-margin-top: 100px;
+}
+html:not(.has-gl):not([data-palette="2"]) #hello .still-sketch {
+  mix-blend-mode: multiply;
+  filter: invert(1);
+}
+@media (max-aspect-ratio: 1/1) {
+  #hello .sketch-copy,
+  html.has-gl #hello .sketch-copy {
+    width: 100%;
+    padding: 0;
+    max-width: none;
+  }
+  html.has-gl #hello .sketch-copy {
+    left: var(--pad);
+    width: calc(100% - 2 * var(--pad));
+  }
+  html:not(.has-gl) #hello {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  html:not(.has-gl) #hello .still-sketch {
+    order: -1;
+    height: clamp(220px, min(60vh, 120vw, 100vh - 340px), 660px);
+    margin: 20px auto 4vh;
+  }
+  html:not(.has-gl) #hello .still-face {
+    margin: 12vh auto 1vh;
+  }
+}

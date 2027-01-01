@@ -1,0 +1,165 @@
+/* The three previews share the header, type family, body copy and ember.
+Only the opening composition changes. Keep --hs local to the title. */
+html[data-hero] .hero-title{
+--hs:min(calc(11.35vw * var(--fk)), 18.8vh);
+--start:calc(49vh - var(--hs)*1.33);
+letter-spacing:-.052em;
+}
+html[data-hero] .hero-title .hl{letter-spacing:-.055em}
+html[data-hero] .l1{top:var(--start)}
+html[data-hero] .l2{top:calc(var(--start) + .88em)}
+html[data-hero] .l3{top:calc(var(--start) + 1.76em)}
+html[data-hero] .hero-intro{color:var(--ink);line-height:1.36; font-size:clamp(16px,1.28vw,23px); text-wrap:pretty}
+/* Instant CSS eclipse backdrop so the hero looks complete before WebGL boots. */
+html:not(.has-gl) .hero{position:relative;isolation:isolate}
+html:not(.has-gl) .hero::before{
+content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+background:
+  radial-gradient(circle at 74% 38%,#0a0c0f 0%,#0a0c0f 18%,rgba(255,190,59,.36) 19.6%,rgba(239,143,42,.18) 23%,rgba(120,160,210,.08) 31%,transparent 52%),
+  radial-gradient(ellipse 68% 58% at 72% 40%,rgba(255,190,59,.10) 0%,transparent 70%)
+}
+@media(max-width:899px),(max-aspect-ratio:1/1){
+html:not(.has-gl) .hero::before{
+background:
+  radial-gradient(circle at 66% 24%,#0a0c0f 0%,#0a0c0f 24%,rgba(255,190,59,.38) 26%,rgba(239,143,42,.18) 31%,rgba(120,160,210,.08) 41%,transparent 65%)
+}
+}
+/* Signed in one stroke. The ember shares the closing scene's cool-down. */
+.wordmark{display:inline-flex;align-items:baseline;min-height:44px;padding-top:8px;color:var(--ink);text-decoration:none}
+.wordmark-text{font-family:var(--disp);font-style:normal;font-weight:var(--dw,600);font-size:clamp(20px,1.8vw,30px);letter-spacing:-.04em;line-height:1;text-transform:lowercase;transition:color .3s var(--ease)}
+.wordmark i{
+width:clamp(5px,.42vw,8px);aspect-ratio:1;border-radius:50%;margin:0 0 0 2px;
+background:var(--ember);box-shadow:0 0 8px var(--ember);
+animation:smoulder 3.2s ease-in-out infinite;
+transition:background 3s,box-shadow 3s,transform .45s var(--ease)
+}
+.wordmark:is(:hover,:focus-visible) .wordmark-text{color:var(--ember)}
+.wordmark:is(:hover,:focus-visible) i{transform:translate(1px,-2px) scale(1.22)}
+.nav{display:flex;align-items:center;gap:clamp(26px,2.5vw,46px);font-size:clamp(15px,1.1vw,19px);font-weight:450}
+.nav a{display:inline-flex;align-items:center;min-height:44px;transition:color .25s}
+.nav a:not(.contact-link)::after{
+content:"";position:absolute;inset:auto 0 7px;height:1px;background:var(--ember);
+transform:scaleX(0);transform-origin:right;transition:transform .42s var(--ease)
+}
+.nav{--breeze:#245999}
+html[data-palette="2"] .nav{--breeze:#a9ceff}
+.nav a:not(.contact-link)[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.nav a:not(.contact-link):focus-visible{color:var(--breeze)}
+@media(hover:hover){
+.nav a:not(.contact-link):hover{color:var(--breeze)}
+}
+.nav a canvas{position:absolute;left:-10px;bottom:0;width:calc(100% + 32px);height:64px;pointer-events:none}
+/* A miniature of the opening. Let the shadow slip off the lit rim. */
+.nav .contact-link{gap:.68em}
+.eclipse-seal{
+position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
+width:1.36em;aspect-ratio:1;border-radius:50%;
+background:radial-gradient(ellipse at 20% 6%,#fff5cf 2%,var(--ember) 54%,#f59545 88%);
+box-shadow:-2px -2px 9px #ffb24860,2px 2px 6px #9cbfff47;
+transition:transform .55s var(--ease)
+}
+.eclipse-seal::before,.eclipse-seal::after{
+content:"";position:absolute;inset:0;border-radius:50%;
+transition:transform .68s var(--ease)
+}
+.eclipse-seal::before{background:linear-gradient(132deg,transparent 49%,#c9e1ff 84%)}
+.eclipse-seal::after{
+inset:11% 3% 4% 9%;background:#121317;
+box-shadow:inset 1px 1px 2px #3b2a1688;
+}
+html:not([data-palette="2"]) .eclipse-seal{background:var(--ember);box-shadow:none}
+html:not([data-palette="2"]) .eclipse-seal::before{background:color-mix(in srgb,var(--ink) 24%,transparent)}
+html:not([data-palette="2"]) .eclipse-seal::after{background:var(--ground);box-shadow:none}
+html[data-palette="2"] .nav .contact-link:is(:hover,:focus-visible,[aria-current]){color:var(--ember)}
+.contact-link:is(:hover,:focus-visible,[aria-current]) .eclipse-seal::before{transform:translate(80%,80%)}
+.contact-link:is(:hover,:focus-visible,[aria-current]) .eclipse-seal::after{transform:translate(77%,77%)}
+.contact-link:is(:hover,:focus-visible) .eclipse-seal{transform:scale(1.13)}
+.contact-link:active .eclipse-seal{transform:scale(.87)}
+/* Keep the mark legible against the bright edge of the closing eclipse. */
+html[data-palette="2"] .nav:has(.contact-link[aria-current])::before{
+content:"";pointer-events:none;position:absolute;z-index:-1;right:0;top:0;
+width:min(100%,650px);height:130px;
+background:radial-gradient(ellipse 80% 97% at 78% 0%,#0a0b0dea 16%,#0a0b0d94 52%,transparent 86%)
+}
+#cursor.nib i{transform:scale(.65);background:var(--ember);box-shadow:none}
+.hero-intro span{display:inline-block}
+.next-hero{
+position:absolute;bottom:max(2.1vh,env(safe-area-inset-bottom));left:50%;translate:-50% 0;
+min-height:46px;display:inline-flex;align-items:center;gap:14px;font-size:clamp(13px,1vw,16px);
+white-space:nowrap;opacity:0;transition:color .35s
+}
+html:not(.has-gl) .next-hero,.next-hero:focus-visible{opacity:1}
+.next-hero svg{width:14px;height:22px;stroke:var(--ember);stroke-width:1.5;fill:none;transition:transform .42s var(--ease)}
+.next-hero:is(:hover,:focus-visible){color:var(--ember)}
+.next-hero:is(:hover,:focus-visible) svg{transform:translateY(5px)}
+@media(max-width:899px),(max-aspect-ratio:1/1){
+.bar{padding-top:12px}
+.nav{gap:clamp(16px,4.8vw,26px);font-size:14px}
+.nav .contact-link{gap:9px}
+.wordmark-text{font-size:19px}
+.next-hero{bottom:max(3vh,env(safe-area-inset-bottom));gap:11px}
+}
+@media(max-width:360px),(max-height:520px){
+.bar{padding-top:6px}
+.nav{gap:15px;font-size:13px}
+.nav .contact-link{gap:7px}
+.wordmark-text{font-size:17px}
+.next-hero{bottom:4px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+#ui .bar,#ui .bar *,.nav a::after,.eclipse-seal::before,.eclipse-seal::after,.next-hero,.next-hero svg,#scroller{animation:none!important;transition:none!important}
+}
+html[data-hero=plume] .hero-intro{left:auto;top:auto;bottom:14vh;width:min(23vw,370px)}
+html[data-hero=eclipse] .hero-title{
+--hs:min(calc(11.4vw * var(--fk)),17.5vh);
+display:flex;justify-content:center;align-items:baseline;gap:.23em;
+padding-top:calc(46vh - .65em);
+}
+html[data-hero=eclipse] :is(.l1,.l2){position:static}
+html[data-hero=eclipse] .l3{
+font-size:.56em;top:calc(46vh + .61em);left:50%;transform:translateX(-50%);letter-spacing:-.05em;
+}
+html[data-hero=eclipse] .hero-intro{
+left:50%;top:auto;bottom:max(9.5vh,68px + env(safe-area-inset-bottom));right:auto;width:min(57vw,530px);
+text-align:center;text-wrap:balance;transform:translateX(-50%);font-size:clamp(16px,1.19vw,22px)
+}
+html[data-hero=tide] .hero-title{--hs:min(calc(13.1vw * var(--fk)),20vh);--start:15vh}
+html[data-hero=tide] .l2{left:var(--pad)}
+html[data-hero=tide] .l3{top:auto;left:auto;right:var(--pad);bottom:14vh}
+html[data-hero=tide] .hero-intro{top:auto;bottom:14.5vh;left:var(--pad);right:auto;width:min(30vw,400px)}
+html[data-hero]:not(.has-gl) body,html[data-hero]:not(.has-gl) .bar{background-color:var(--ground);background-image:none}
+@media(max-width:899px), (max-aspect-ratio:1/1){
+html[data-hero] .hero-title{--hs:min(calc(18.45vw * var(--fk)),14.2vh);--start:calc(48vh - 1.26em)}
+html[data-hero] .hero-intro{font-size:clamp(16px,3.95vw,21px);width:min(84vw,460px);line-height:1.37}
+html[data-hero=plume] .hero-intro{left:var(--pad);bottom:13.5vh}
+html[data-hero=plume] .l2{left:calc(var(--pad) + 5vw)}
+html[data-hero=plume] .l3{left:calc(var(--pad) + 16vw)}
+html[data-hero=eclipse] .hero-title{display:block;--hs:min(calc(16vw * var(--fk)),11.4vh);--start:calc(44vh - 1.28em);padding:0}
+html[data-hero=eclipse] .hero-title .hl{position:absolute;left:50%;transform:translateX(-50%);font-size:1em}
+html[data-hero=eclipse] .l3{top:calc(var(--start) + 1.76em)}
+html[data-hero=eclipse] .hero-intro{bottom:max(12.5vh,72px + env(safe-area-inset-bottom));width:min(88vw,460px)}
+html[data-hero=tide] .hero-title{--hs:min(calc(19vw * var(--fk)),13.6vh);--start:18vh}
+html[data-hero=tide] .l3{bottom:32vh}
+html[data-hero=tide] .hero-intro{bottom:12.6vh}
+}
+@media(max-height:740px) and (max-width:899px) {
+html[data-hero] .hero-intro{font-size:15px;bottom:12vh}
+html[data-hero=plume] .hero-title{--start:calc(43vh - 1.26em)}
+html[data-hero=eclipse] .hero-title{--start:calc(41vh - 1.28em)}
+}
+@media(max-height:600px){
+html[data-hero] .hero-title{--hs:min(calc(16.8vw * var(--fk)),12vh)}
+html[data-hero=eclipse] .hero{min-height:100vh}
+html[data-hero=eclipse] .hero-intro{font-size:14px;bottom:54px}
+.next-hero{bottom:4px}
+}
+@media(min-width:610px) and (max-width:899px), (min-width:900px) and (max-aspect-ratio:1/1){
+html[data-hero] .hero-title{--hs:min(calc(17.2vw * var(--fk)),12.7vh)}
+html[data-hero=plume] .hero-title{--start:calc(43vh - 1.26em)}
+html[data-hero=eclipse] .hero-title{--start:calc(41vh - 1.28em)}
+}
+html[data-hero] .hero-intro,html[data-hero] .next-hero{filter:opacity(var(--hero-alpha,1))}
+html[data-hero].gl-boot:not(.has-gl) .hero::before{display:none}
+html[data-hero].gl-boot:not(.has-gl) body{background-color:var(--raw);background-image:none}
+html[data-hero].gl-boot:not(.has-gl) .bar{background-color:transparent;background-image:none}
+html[data-hero].gl-boot:not(.has-gl) .hero-intro,html[data-hero].gl-boot:not(.has-gl) .next-hero{opacity:0}
